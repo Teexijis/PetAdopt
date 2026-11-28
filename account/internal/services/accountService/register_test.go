@@ -3,30 +3,13 @@ package accountService
 import (
 	"context"
 	"errors"
-	"testing"
-	"github.com/Teexijis/PetAdopt/account/internal/services/accountService/mocks"
 	"github.com/stretchr/testify/mock"
-	"github.com/stretchr/testify/suite"
 	"gotest.tools/v3/assert"
 	"strings"
 	"github.com/Teexijis/PetAdopt/account/internal/models"
 	"golang.org/x/crypto/bcrypt"
 )
 
-
-type AccountServiceSuite struct {
-	suite.Suite
-	ctx            context.Context
-	userStorage    *mocks.UserStorage
-	accountService *AccountService
-}
-
-
-func (s *AccountServiceSuite) SetupTest() {
-	s.userStorage = mocks.NewUserStorage(s.T())
-	s.ctx = context.Background()
-	s.accountService = NewAccountService(s.userStorage, 5, 150, 254, 8, 72)
-}
 
 func (s *AccountServiceSuite) TestRegisterSuccess() {
     s.userStorage.EXPECT().CreateUser(s.ctx, mock.Anything).Return(int64(1), nil)
@@ -114,9 +97,4 @@ func (s *AccountServiceSuite) TestRegisterPasswordHash() {
 
     assert.NilError(s.T(), err)
     assert.Equal(s.T(), userID, int64(1))
-}
-
-
-func TestAccountServiceSuite(t *testing.T) {
-	suite.Run(t, new(AccountServiceSuite))
 }
