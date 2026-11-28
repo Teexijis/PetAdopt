@@ -1,0 +1,10 @@
+template: testify
+packages:
+    github.com/Teexijis/PetAdopt/adoption/internal/services/adoptionService:
+        config:
+            dir: "{{.InterfaceDir}}/mocks"
+            filename: "mocks.go"
+            pkgname: "mocks"
+            structname: "{{.InterfaceName}}"
+        interfaces:
+            AdoptionStorage:
