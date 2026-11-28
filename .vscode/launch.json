@@ -13,7 +13,18 @@
                 "configPath": "${workspaceFolder}/account/config.yaml",
                 "swaggerPath": "${workspaceFolder}/account/internal/pb/swagger/account_api/account.swagger.json"
             }
+        },
+        {
+            "name": "Adoption Service",
+            "type": "go",
+            "request": "launch",
+            "mode": "debug",
+            "program": "${workspaceFolder}/adoption/cmd/app/main.go",
+            "cwd": "${workspaceFolder}/adoption",
+            "envFile": "${workspaceFolder}/.env",
+            "env": {
+                "configPath": "${workspaceFolder}/adoption/config.yaml"
+            }
         }
-
     ]
 }

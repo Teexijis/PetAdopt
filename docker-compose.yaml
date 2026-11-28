@@ -18,9 +18,30 @@ services:
       retries: 3
     networks:
       - petadopt-net
+  
+  adoption-db:
+    image: postgres:17
+    container_name: petadopt-adoption-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${ADOPTION_DB_USER}
+      POSTGRES_PASSWORD: ${ADOPTION_DB_PASSWORD}
+      POSTGRES_DB: adoptions
+    ports:
+      - "5434:5432"
+    volumes:
+      - adoption_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${ADOPTION_DB_USER} -d adoptions"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+    networks:
+      - petadopt-net
 
 volumes:
   account_data:
+  adoption_data:
 
 networks:
   petadopt-net:
