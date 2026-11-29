@@ -1,0 +1,528 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "adoption_api/adoption.proto",
+    "version": "version not set"
+  },
+  "tags": [
+    {
+      "name": "AdoptionService"
+    }
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/animals": {
+      "get": {
+        "operationId": "AdoptionService_GetAnimals",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1GetAnimalsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "tags": [
+          "AdoptionService"
+        ]
+      },
+      "post": {
+        "operationId": "AdoptionService_AddAnimal",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1AddAnimalResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/v1AddAnimalRequest"
+            }
+          }
+        ],
+        "tags": [
+          "AdoptionService"
+        ]
+      }
+    },
+    "/animals/{id}": {
+      "get": {
+        "operationId": "AdoptionService_GetAnimalByID",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1GetAnimalByIDResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "format": "int64"
+          }
+        ],
+        "tags": [
+          "AdoptionService"
+        ]
+      },
+      "put": {
+        "operationId": "AdoptionService_UpdateAnimal",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1UpdateAnimalResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "format": "int64"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/AdoptionServiceUpdateAnimalBody"
+            }
+          }
+        ],
+        "tags": [
+          "AdoptionService"
+        ]
+      }
+    },
+    "/applications": {
+      "get": {
+        "operationId": "AdoptionService_GetAllRequests",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1GetRequestsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "tags": [
+          "AdoptionService"
+        ]
+      },
+      "post": {
+        "operationId": "AdoptionService_AddAdoptionRequest",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1AddAdoptionRequestResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/v1AddAdoptionRequestRequest"
+            }
+          }
+        ],
+        "tags": [
+          "AdoptionService"
+        ]
+      }
+    },
+    "/applications/my": {
+      "get": {
+        "operationId": "AdoptionService_GetRequestsByUserID",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1GetRequestsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "tags": [
+          "AdoptionService"
+        ]
+      }
+    },
+    "/applications/{id}": {
+      "get": {
+        "operationId": "AdoptionService_GetAdoptionRequestByID",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1GetAdoptionRequestByIDResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "format": "int64"
+          }
+        ],
+        "tags": [
+          "AdoptionService"
+        ]
+      }
+    },
+    "/applications/{id}/approve": {
+      "post": {
+        "operationId": "AdoptionService_ApproveRequest",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1ApproveRequestResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "format": "int64"
+          }
+        ],
+        "tags": [
+          "AdoptionService"
+        ]
+      }
+    },
+    "/applications/{id}/reject": {
+      "post": {
+        "operationId": "AdoptionService_RejectRequest",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1RejectRequestResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "format": "int64"
+          }
+        ],
+        "tags": [
+          "AdoptionService"
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "AdoptionServiceUpdateAnimalBody": {
+      "type": "object",
+      "properties": {
+        "animal": {
+          "$ref": "#/definitions/v1AnimalUpsertModel"
+        }
+      }
+    },
+    "protobufAny": {
+      "type": "object",
+      "properties": {
+        "@type": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "rpcStatus": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "message": {
+          "type": "string"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/protobufAny"
+          }
+        }
+      }
+    },
+    "v1AddAdoptionRequestRequest": {
+      "type": "object",
+      "properties": {
+        "request": {
+          "$ref": "#/definitions/v1AdoptionRequestCreateModel"
+        }
+      }
+    },
+    "v1AddAdoptionRequestResponse": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "int64"
+        }
+      }
+    },
+    "v1AddAnimalRequest": {
+      "type": "object",
+      "properties": {
+        "animal": {
+          "$ref": "#/definitions/v1AnimalUpsertModel"
+        }
+      }
+    },
+    "v1AddAnimalResponse": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "int64"
+        }
+      }
+    },
+    "v1AdoptionRequestCreateModel": {
+      "type": "object",
+      "properties": {
+        "animalId": {
+          "type": "string",
+          "format": "int64"
+        },
+        "contactPhone": {
+          "type": "string"
+        },
+        "housing": {
+          "type": "string"
+        },
+        "petExperience": {
+          "type": "string"
+        }
+      }
+    },
+    "v1AdoptionRequestModel": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "int64"
+        },
+        "animalId": {
+          "type": "string",
+          "format": "int64"
+        },
+        "userId": {
+          "type": "string",
+          "format": "int64"
+        },
+        "contactPhone": {
+          "type": "string"
+        },
+        "housing": {
+          "type": "string"
+        },
+        "petExperience": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "v1AnimalModel": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "int64"
+        },
+        "name": {
+          "type": "string"
+        },
+        "species": {
+          "type": "string"
+        },
+        "breed": {
+          "type": "string"
+        },
+        "ageMonths": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "description": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      }
+    },
+    "v1AnimalUpsertModel": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "species": {
+          "type": "string"
+        },
+        "breed": {
+          "type": "string"
+        },
+        "ageMonths": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    },
+    "v1ApproveRequestResponse": {
+      "type": "object"
+    },
+    "v1GetAdoptionRequestByIDResponse": {
+      "type": "object",
+      "properties": {
+        "request": {
+          "$ref": "#/definitions/v1AdoptionRequestModel"
+        }
+      }
+    },
+    "v1GetAnimalByIDResponse": {
+      "type": "object",
+      "properties": {
+        "animal": {
+          "$ref": "#/definitions/v1AnimalModel"
+        }
+      }
+    },
+    "v1GetAnimalsResponse": {
+      "type": "object",
+      "properties": {
+        "animals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1AnimalModel"
+          }
+        }
+      }
+    },
+    "v1GetRequestsResponse": {
+      "type": "object",
+      "properties": {
+        "requests": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1AdoptionRequestModel"
+          }
+        }
+      }
+    },
+    "v1RejectRequestResponse": {
+      "type": "object"
+    },
+    "v1UpdateAnimalResponse": {
+      "type": "object"
+    }
+  }
+}

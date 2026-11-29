@@ -23,7 +23,8 @@
             "cwd": "${workspaceFolder}/adoption",
             "envFile": "${workspaceFolder}/.env",
             "env": {
-                "configPath": "${workspaceFolder}/adoption/config.yaml"
+                "configPath": "${workspaceFolder}/adoption/config.yaml",
+                "swaggerPath": "${workspaceFolder}/adoption/internal/pb/swagger/adoption_api/adoption.swagger.json"
             }
         }
     ]

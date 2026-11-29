@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package adoption.models.v1;
+
+option go_package = "github.com/Teexijis/PetAdopt/adoption/internal/pb/models";
+import "google/protobuf/timestamp.proto";
+
+message AdoptionRequestModel {
+    int64 id = 1;
+    int64 animal_id = 2;
+    int64 user_id = 3;
+    string contact_phone = 4;
+    string housing = 5;
+    string pet_experience = 6;
+    string status = 7;
+    google.protobuf.Timestamp created_at = 8;
+}
+
+message AdoptionRequestCreateModel {
+    int64 animal_id = 1;
+    string contact_phone = 2;
+    string housing = 3;
+    string pet_experience = 4;
+}

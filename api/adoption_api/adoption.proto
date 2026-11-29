@@ -1,0 +1,144 @@
+syntax = "proto3";
+package adoption.v1;
+option go_package = "github.com/Teexijis/PetAdopt/adoption/internal/pb/adoption_api";
+
+import "google/api/annotations.proto";
+import "models/animal.proto";
+import "models/adoption_request.proto";
+import "models/stats.proto";
+
+service AdoptionService {
+    rpc AddAnimal(AddAnimalRequest) returns (AddAnimalResponse) {
+        option (google.api.http) = {
+            post: "/animals"
+            body: "*"
+        };
+    }
+
+    rpc GetAnimals(GetAnimalsRequest) returns (GetAnimalsResponse) {
+        option (google.api.http) = {
+            get: "/animals"
+        };
+    }
+
+    rpc GetAnimalByID(GetAnimalByIDRequest) returns (GetAnimalByIDResponse) {
+        option (google.api.http) = {
+            get: "/animals/{id}"
+        };
+    }
+
+    rpc UpdateAnimal(UpdateAnimalRequest) returns (UpdateAnimalResponse) {
+        option (google.api.http) = {
+            put: "/animals/{id}"
+            body: "*"
+        };
+    }
+
+    rpc AddAdoptionRequest(AddAdoptionRequestRequest) returns (AddAdoptionRequestResponse) {
+        option (google.api.http) = {
+            post: "/applications"
+            body: "*"
+        };
+    }
+
+    rpc GetAdoptionRequestByID(GetAdoptionRequestByIDRequest) returns (GetAdoptionRequestByIDResponse) {
+        option (google.api.http) = {
+            get: "/applications/{id}"
+        };
+    }
+
+    rpc GetRequestsByUserID(GetRequestsByUserIDRequest) returns (GetRequestsResponse) {
+        option (google.api.http) = {
+            get: "/applications/my"
+        };
+    }
+
+    rpc GetAllRequests(GetAllRequestsRequest) returns (GetRequestsResponse) {
+        option (google.api.http) = {
+            get: "/applications"
+        };
+    }
+
+    rpc ApproveRequest(ApproveRequestRequest) returns (ApproveRequestResponse) {
+        option (google.api.http) = {
+            post: "/applications/{id}/approve"
+        };
+    }
+
+    rpc RejectRequest(RejectRequestRequest) returns (RejectRequestResponse) {
+        option (google.api.http) = {
+            post: "/applications/{id}/reject"
+        };
+    }
+
+    rpc GetUserApplicationStats(GetUserApplicationStatsRequest) returns (adoption.models.v1.ApplicationStatsModel);
+}
+
+message AddAnimalRequest {
+    adoption.models.v1.AnimalUpsertModel animal = 1;
+}
+
+message AddAnimalResponse {
+    int64 id = 1;
+}
+
+message GetAnimalsRequest {}
+
+message GetAnimalsResponse {
+    repeated adoption.models.v1.AnimalModel animals = 1;
+}
+
+message GetAnimalByIDRequest {
+    int64 id = 1;
+}
+
+message GetAnimalByIDResponse {
+    adoption.models.v1.AnimalModel animal = 1;
+}
+
+message UpdateAnimalRequest {
+    int64 id = 1;
+    adoption.models.v1.AnimalUpsertModel animal = 2;
+}
+
+message UpdateAnimalResponse {}
+
+message AddAdoptionRequestRequest {
+    adoption.models.v1.AdoptionRequestCreateModel request = 1;
+}
+
+message AddAdoptionRequestResponse {
+    int64 id = 1;
+}
+
+message GetAdoptionRequestByIDRequest {
+    int64 id = 1;
+}
+
+message GetAdoptionRequestByIDResponse {
+    adoption.models.v1.AdoptionRequestModel request = 1;
+}
+
+message GetRequestsByUserIDRequest {}
+
+message GetAllRequestsRequest {}
+
+message GetRequestsResponse {
+    repeated adoption.models.v1.AdoptionRequestModel requests = 1;
+}
+
+message ApproveRequestRequest {
+    int64 id = 1;
+}
+
+message ApproveRequestResponse {}
+
+message RejectRequestRequest {
+    int64 id = 1;
+}
+
+message RejectRequestResponse {}
+
+message GetUserApplicationStatsRequest {
+    int64 user_id = 1;
+}

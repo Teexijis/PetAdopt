@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package adoption.models.v1;
+
+option go_package = "github.com/Teexijis/PetAdopt/adoption/internal/pb/models";
+
+message AnimalModel {
+    int64 id = 1;
+    string name = 2;
+    string species = 3;
+    optional string breed = 4;
+    int32 age_months = 5;
+    string description = 6;
+    string status = 7;
+}
+
+message AnimalUpsertModel {
+    string name = 1;
+    string species = 2;
+    optional string breed = 3;
+    int32 age_months = 4;
+    string description = 5;
+}

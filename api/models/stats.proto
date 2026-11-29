@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package adoption.models.v1;
+
+option go_package = "github.com/Teexijis/PetAdopt/adoption/internal/pb/models";
+
+message ApplicationStatsModel {
+    int64 total = 1;
+    int64 pending = 2;
+    int64 approved = 3;
+    int64 rejected = 4;
+}
