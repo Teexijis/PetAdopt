@@ -13,10 +13,14 @@ type UserStorage interface {
     GetAdminIDs(ctx context.Context) ([]int64, error)
 }
 
+type AdoptionClient interface {
+    GetUserApplicationStats(ctx context.Context, userID int64) (*models.ApplicationStats, error)
+}
 
 
 type AccountService struct {
     userStorage UserStorage
+	adoptionClient AdoptionClient
 	minNameLen int
     maxNameLen int
     minPasswordLen int
@@ -25,9 +29,10 @@ type AccountService struct {
 }
 
 
-func NewAccountService(userStorage UserStorage, minNameLen, maxNameLen, maxEmailLen, minPasswordLen, maxPasswordLen int) *AccountService {
+func NewAccountService(userStorage UserStorage, adoptionClient AdoptionClient, minNameLen, maxNameLen, maxEmailLen, minPasswordLen, maxPasswordLen int) *AccountService {
     return &AccountService{
         userStorage: userStorage,
+		adoptionClient: adoptionClient,
         minNameLen: minNameLen,
         maxNameLen: maxNameLen,
         minPasswordLen: minPasswordLen,

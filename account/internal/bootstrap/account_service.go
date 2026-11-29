@@ -6,8 +6,8 @@ import (
     "github.com/Teexijis/PetAdopt/account/internal/storage/pgstorage"
 )
 
-func InitAccountService(storage *pgstorage.PGstorage, cfg *config.Config) *accountService.AccountService {
-    return accountService.NewAccountService(storage,
+func InitAccountService(storage *pgstorage.PGstorage, adoptionClient accountService.AdoptionClient, cfg *config.Config) *accountService.AccountService {
+    return accountService.NewAccountService(storage, adoptionClient,
         cfg.AccountServiceSettings.MinNameLen,
         cfg.AccountServiceSettings.MaxNameLen,
         cfg.AccountServiceSettings.MaxEmailLen,

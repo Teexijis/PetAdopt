@@ -132,6 +132,27 @@
         }
       }
     },
+    "v1ApplicationStats": {
+      "type": "object",
+      "properties": {
+        "total": {
+          "type": "string",
+          "format": "int64"
+        },
+        "pending": {
+          "type": "string",
+          "format": "int64"
+        },
+        "approved": {
+          "type": "string",
+          "format": "int64"
+        },
+        "rejected": {
+          "type": "string",
+          "format": "int64"
+        }
+      }
+    },
     "v1GetProfileResponse": {
       "type": "object",
       "properties": {
@@ -150,6 +171,9 @@
         },
         "role": {
           "type": "string"
+        },
+        "stats": {
+          "$ref": "#/definitions/v1ApplicationStats"
         }
       }
     },

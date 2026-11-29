@@ -90,6 +90,74 @@ func (x *RegisterRequest) GetPhone() string {
 	return ""
 }
 
+type ApplicationStats struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Total         int64                  `protobuf:"varint,1,opt,name=total,proto3" json:"total,omitempty"`
+	Pending       int64                  `protobuf:"varint,2,opt,name=pending,proto3" json:"pending,omitempty"`
+	Approved      int64                  `protobuf:"varint,3,opt,name=approved,proto3" json:"approved,omitempty"`
+	Rejected      int64                  `protobuf:"varint,4,opt,name=rejected,proto3" json:"rejected,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ApplicationStats) Reset() {
+	*x = ApplicationStats{}
+	mi := &file_account_api_account_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ApplicationStats) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ApplicationStats) ProtoMessage() {}
+
+func (x *ApplicationStats) ProtoReflect() protoreflect.Message {
+	mi := &file_account_api_account_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ApplicationStats.ProtoReflect.Descriptor instead.
+func (*ApplicationStats) Descriptor() ([]byte, []int) {
+	return file_account_api_account_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *ApplicationStats) GetTotal() int64 {
+	if x != nil {
+		return x.Total
+	}
+	return 0
+}
+
+func (x *ApplicationStats) GetPending() int64 {
+	if x != nil {
+		return x.Pending
+	}
+	return 0
+}
+
+func (x *ApplicationStats) GetApproved() int64 {
+	if x != nil {
+		return x.Approved
+	}
+	return 0
+}
+
+func (x *ApplicationStats) GetRejected() int64 {
+	if x != nil {
+		return x.Rejected
+	}
+	return 0
+}
+
 type RegisterResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	UserId        int64                  `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
@@ -99,7 +167,7 @@ type RegisterResponse struct {
 
 func (x *RegisterResponse) Reset() {
 	*x = RegisterResponse{}
-	mi := &file_account_api_account_proto_msgTypes[1]
+	mi := &file_account_api_account_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -111,7 +179,7 @@ func (x *RegisterResponse) String() string {
 func (*RegisterResponse) ProtoMessage() {}
 
 func (x *RegisterResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_account_api_account_proto_msgTypes[1]
+	mi := &file_account_api_account_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -124,7 +192,7 @@ func (x *RegisterResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegisterResponse.ProtoReflect.Descriptor instead.
 func (*RegisterResponse) Descriptor() ([]byte, []int) {
-	return file_account_api_account_proto_rawDescGZIP(), []int{1}
+	return file_account_api_account_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *RegisterResponse) GetUserId() int64 {
@@ -144,7 +212,7 @@ type LoginRequest struct {
 
 func (x *LoginRequest) Reset() {
 	*x = LoginRequest{}
-	mi := &file_account_api_account_proto_msgTypes[2]
+	mi := &file_account_api_account_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -156,7 +224,7 @@ func (x *LoginRequest) String() string {
 func (*LoginRequest) ProtoMessage() {}
 
 func (x *LoginRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_account_api_account_proto_msgTypes[2]
+	mi := &file_account_api_account_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -169,7 +237,7 @@ func (x *LoginRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LoginRequest.ProtoReflect.Descriptor instead.
 func (*LoginRequest) Descriptor() ([]byte, []int) {
-	return file_account_api_account_proto_rawDescGZIP(), []int{2}
+	return file_account_api_account_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *LoginRequest) GetEmail() string {
@@ -195,7 +263,7 @@ type LoginResponse struct {
 
 func (x *LoginResponse) Reset() {
 	*x = LoginResponse{}
-	mi := &file_account_api_account_proto_msgTypes[3]
+	mi := &file_account_api_account_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -207,7 +275,7 @@ func (x *LoginResponse) String() string {
 func (*LoginResponse) ProtoMessage() {}
 
 func (x *LoginResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_account_api_account_proto_msgTypes[3]
+	mi := &file_account_api_account_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -220,7 +288,7 @@ func (x *LoginResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LoginResponse.ProtoReflect.Descriptor instead.
 func (*LoginResponse) Descriptor() ([]byte, []int) {
-	return file_account_api_account_proto_rawDescGZIP(), []int{3}
+	return file_account_api_account_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *LoginResponse) GetAccessToken() string {
@@ -238,7 +306,7 @@ type GetProfileRequest struct {
 
 func (x *GetProfileRequest) Reset() {
 	*x = GetProfileRequest{}
-	mi := &file_account_api_account_proto_msgTypes[4]
+	mi := &file_account_api_account_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -250,7 +318,7 @@ func (x *GetProfileRequest) String() string {
 func (*GetProfileRequest) ProtoMessage() {}
 
 func (x *GetProfileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_account_api_account_proto_msgTypes[4]
+	mi := &file_account_api_account_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -263,7 +331,7 @@ func (x *GetProfileRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetProfileRequest.ProtoReflect.Descriptor instead.
 func (*GetProfileRequest) Descriptor() ([]byte, []int) {
-	return file_account_api_account_proto_rawDescGZIP(), []int{4}
+	return file_account_api_account_proto_rawDescGZIP(), []int{5}
 }
 
 type GetProfileResponse struct {
@@ -273,13 +341,14 @@ type GetProfileResponse struct {
 	Email         string                 `protobuf:"bytes,3,opt,name=email,proto3" json:"email,omitempty"`
 	Phone         *string                `protobuf:"bytes,4,opt,name=phone,proto3,oneof" json:"phone,omitempty"`
 	Role          string                 `protobuf:"bytes,5,opt,name=role,proto3" json:"role,omitempty"`
+	Stats         *ApplicationStats      `protobuf:"bytes,6,opt,name=stats,proto3" json:"stats,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *GetProfileResponse) Reset() {
 	*x = GetProfileResponse{}
-	mi := &file_account_api_account_proto_msgTypes[5]
+	mi := &file_account_api_account_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -291,7 +360,7 @@ func (x *GetProfileResponse) String() string {
 func (*GetProfileResponse) ProtoMessage() {}
 
 func (x *GetProfileResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_account_api_account_proto_msgTypes[5]
+	mi := &file_account_api_account_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -304,7 +373,7 @@ func (x *GetProfileResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetProfileResponse.ProtoReflect.Descriptor instead.
 func (*GetProfileResponse) Descriptor() ([]byte, []int) {
-	return file_account_api_account_proto_rawDescGZIP(), []int{5}
+	return file_account_api_account_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *GetProfileResponse) GetId() int64 {
@@ -342,6 +411,13 @@ func (x *GetProfileResponse) GetRole() string {
 	return ""
 }
 
+func (x *GetProfileResponse) GetStats() *ApplicationStats {
+	if x != nil {
+		return x.Stats
+	}
+	return nil
+}
+
 type GetUserProfileRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	UserId        int64                  `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
@@ -351,7 +427,7 @@ type GetUserProfileRequest struct {
 
 func (x *GetUserProfileRequest) Reset() {
 	*x = GetUserProfileRequest{}
-	mi := &file_account_api_account_proto_msgTypes[6]
+	mi := &file_account_api_account_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -363,7 +439,7 @@ func (x *GetUserProfileRequest) String() string {
 func (*GetUserProfileRequest) ProtoMessage() {}
 
 func (x *GetUserProfileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_account_api_account_proto_msgTypes[6]
+	mi := &file_account_api_account_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -376,7 +452,7 @@ func (x *GetUserProfileRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetUserProfileRequest.ProtoReflect.Descriptor instead.
 func (*GetUserProfileRequest) Descriptor() ([]byte, []int) {
-	return file_account_api_account_proto_rawDescGZIP(), []int{6}
+	return file_account_api_account_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *GetUserProfileRequest) GetUserId() int64 {
@@ -398,7 +474,7 @@ type GetUserProfileResponse struct {
 
 func (x *GetUserProfileResponse) Reset() {
 	*x = GetUserProfileResponse{}
-	mi := &file_account_api_account_proto_msgTypes[7]
+	mi := &file_account_api_account_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -410,7 +486,7 @@ func (x *GetUserProfileResponse) String() string {
 func (*GetUserProfileResponse) ProtoMessage() {}
 
 func (x *GetUserProfileResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_account_api_account_proto_msgTypes[7]
+	mi := &file_account_api_account_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -423,7 +499,7 @@ func (x *GetUserProfileResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetUserProfileResponse.ProtoReflect.Descriptor instead.
 func (*GetUserProfileResponse) Descriptor() ([]byte, []int) {
-	return file_account_api_account_proto_rawDescGZIP(), []int{7}
+	return file_account_api_account_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *GetUserProfileResponse) GetFullName() string {
@@ -455,7 +531,7 @@ type GetAdminIdsRequest struct {
 
 func (x *GetAdminIdsRequest) Reset() {
 	*x = GetAdminIdsRequest{}
-	mi := &file_account_api_account_proto_msgTypes[8]
+	mi := &file_account_api_account_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -467,7 +543,7 @@ func (x *GetAdminIdsRequest) String() string {
 func (*GetAdminIdsRequest) ProtoMessage() {}
 
 func (x *GetAdminIdsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_account_api_account_proto_msgTypes[8]
+	mi := &file_account_api_account_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -480,7 +556,7 @@ func (x *GetAdminIdsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAdminIdsRequest.ProtoReflect.Descriptor instead.
 func (*GetAdminIdsRequest) Descriptor() ([]byte, []int) {
-	return file_account_api_account_proto_rawDescGZIP(), []int{8}
+	return file_account_api_account_proto_rawDescGZIP(), []int{9}
 }
 
 type GetAdminIdsResponse struct {
@@ -492,7 +568,7 @@ type GetAdminIdsResponse struct {
 
 func (x *GetAdminIdsResponse) Reset() {
 	*x = GetAdminIdsResponse{}
-	mi := &file_account_api_account_proto_msgTypes[9]
+	mi := &file_account_api_account_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -504,7 +580,7 @@ func (x *GetAdminIdsResponse) String() string {
 func (*GetAdminIdsResponse) ProtoMessage() {}
 
 func (x *GetAdminIdsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_account_api_account_proto_msgTypes[9]
+	mi := &file_account_api_account_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -517,7 +593,7 @@ func (x *GetAdminIdsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAdminIdsResponse.ProtoReflect.Descriptor instead.
 func (*GetAdminIdsResponse) Descriptor() ([]byte, []int) {
-	return file_account_api_account_proto_rawDescGZIP(), []int{9}
+	return file_account_api_account_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *GetAdminIdsResponse) GetAdminIds() []int64 {
@@ -537,7 +613,12 @@ const file_account_api_account_proto_rawDesc = "" +
 	"\x05email\x18\x02 \x01(\tR\x05email\x12\x1a\n" +
 	"\bpassword\x18\x03 \x01(\tR\bpassword\x12\x19\n" +
 	"\x05phone\x18\x04 \x01(\tH\x00R\x05phone\x88\x01\x01B\b\n" +
-	"\x06_phone\"+\n" +
+	"\x06_phone\"z\n" +
+	"\x10ApplicationStats\x12\x14\n" +
+	"\x05total\x18\x01 \x01(\x03R\x05total\x12\x18\n" +
+	"\apending\x18\x02 \x01(\x03R\apending\x12\x1a\n" +
+	"\bapproved\x18\x03 \x01(\x03R\bapproved\x12\x1a\n" +
+	"\brejected\x18\x04 \x01(\x03R\brejected\"+\n" +
 	"\x10RegisterResponse\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\x03R\x06userId\"@\n" +
 	"\fLoginRequest\x12\x14\n" +
@@ -545,13 +626,14 @@ const file_account_api_account_proto_rawDesc = "" +
 	"\bpassword\x18\x02 \x01(\tR\bpassword\"2\n" +
 	"\rLoginResponse\x12!\n" +
 	"\faccess_token\x18\x01 \x01(\tR\vaccessToken\"\x13\n" +
-	"\x11GetProfileRequest\"\x90\x01\n" +
+	"\x11GetProfileRequest\"\xcc\x01\n" +
 	"\x12GetProfileResponse\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x1b\n" +
 	"\tfull_name\x18\x02 \x01(\tR\bfullName\x12\x14\n" +
 	"\x05email\x18\x03 \x01(\tR\x05email\x12\x19\n" +
 	"\x05phone\x18\x04 \x01(\tH\x00R\x05phone\x88\x01\x01\x12\x12\n" +
-	"\x04role\x18\x05 \x01(\tR\x04roleB\b\n" +
+	"\x04role\x18\x05 \x01(\tR\x04role\x12:\n" +
+	"\x05stats\x18\x06 \x01(\v2$.account.service.v1.ApplicationStatsR\x05statsB\b\n" +
 	"\x06_phone\"0\n" +
 	"\x15GetUserProfileRequest\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\x03R\x06userId\"p\n" +
@@ -583,35 +665,37 @@ func file_account_api_account_proto_rawDescGZIP() []byte {
 	return file_account_api_account_proto_rawDescData
 }
 
-var file_account_api_account_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
+var file_account_api_account_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
 var file_account_api_account_proto_goTypes = []any{
 	(*RegisterRequest)(nil),        // 0: account.service.v1.RegisterRequest
-	(*RegisterResponse)(nil),       // 1: account.service.v1.RegisterResponse
-	(*LoginRequest)(nil),           // 2: account.service.v1.LoginRequest
-	(*LoginResponse)(nil),          // 3: account.service.v1.LoginResponse
-	(*GetProfileRequest)(nil),      // 4: account.service.v1.GetProfileRequest
-	(*GetProfileResponse)(nil),     // 5: account.service.v1.GetProfileResponse
-	(*GetUserProfileRequest)(nil),  // 6: account.service.v1.GetUserProfileRequest
-	(*GetUserProfileResponse)(nil), // 7: account.service.v1.GetUserProfileResponse
-	(*GetAdminIdsRequest)(nil),     // 8: account.service.v1.GetAdminIdsRequest
-	(*GetAdminIdsResponse)(nil),    // 9: account.service.v1.GetAdminIdsResponse
+	(*ApplicationStats)(nil),       // 1: account.service.v1.ApplicationStats
+	(*RegisterResponse)(nil),       // 2: account.service.v1.RegisterResponse
+	(*LoginRequest)(nil),           // 3: account.service.v1.LoginRequest
+	(*LoginResponse)(nil),          // 4: account.service.v1.LoginResponse
+	(*GetProfileRequest)(nil),      // 5: account.service.v1.GetProfileRequest
+	(*GetProfileResponse)(nil),     // 6: account.service.v1.GetProfileResponse
+	(*GetUserProfileRequest)(nil),  // 7: account.service.v1.GetUserProfileRequest
+	(*GetUserProfileResponse)(nil), // 8: account.service.v1.GetUserProfileResponse
+	(*GetAdminIdsRequest)(nil),     // 9: account.service.v1.GetAdminIdsRequest
+	(*GetAdminIdsResponse)(nil),    // 10: account.service.v1.GetAdminIdsResponse
 }
 var file_account_api_account_proto_depIdxs = []int32{
-	0, // 0: account.service.v1.AccountService.Register:input_type -> account.service.v1.RegisterRequest
-	2, // 1: account.service.v1.AccountService.Login:input_type -> account.service.v1.LoginRequest
-	4, // 2: account.service.v1.AccountService.GetProfile:input_type -> account.service.v1.GetProfileRequest
-	6, // 3: account.service.v1.AccountService.GetUserProfile:input_type -> account.service.v1.GetUserProfileRequest
-	8, // 4: account.service.v1.AccountService.GetAdminIds:input_type -> account.service.v1.GetAdminIdsRequest
-	1, // 5: account.service.v1.AccountService.Register:output_type -> account.service.v1.RegisterResponse
-	3, // 6: account.service.v1.AccountService.Login:output_type -> account.service.v1.LoginResponse
-	5, // 7: account.service.v1.AccountService.GetProfile:output_type -> account.service.v1.GetProfileResponse
-	7, // 8: account.service.v1.AccountService.GetUserProfile:output_type -> account.service.v1.GetUserProfileResponse
-	9, // 9: account.service.v1.AccountService.GetAdminIds:output_type -> account.service.v1.GetAdminIdsResponse
-	5, // [5:10] is the sub-list for method output_type
-	0, // [0:5] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	1,  // 0: account.service.v1.GetProfileResponse.stats:type_name -> account.service.v1.ApplicationStats
+	0,  // 1: account.service.v1.AccountService.Register:input_type -> account.service.v1.RegisterRequest
+	3,  // 2: account.service.v1.AccountService.Login:input_type -> account.service.v1.LoginRequest
+	5,  // 3: account.service.v1.AccountService.GetProfile:input_type -> account.service.v1.GetProfileRequest
+	7,  // 4: account.service.v1.AccountService.GetUserProfile:input_type -> account.service.v1.GetUserProfileRequest
+	9,  // 5: account.service.v1.AccountService.GetAdminIds:input_type -> account.service.v1.GetAdminIdsRequest
+	2,  // 6: account.service.v1.AccountService.Register:output_type -> account.service.v1.RegisterResponse
+	4,  // 7: account.service.v1.AccountService.Login:output_type -> account.service.v1.LoginResponse
+	6,  // 8: account.service.v1.AccountService.GetProfile:output_type -> account.service.v1.GetProfileResponse
+	8,  // 9: account.service.v1.AccountService.GetUserProfile:output_type -> account.service.v1.GetUserProfileResponse
+	10, // 10: account.service.v1.AccountService.GetAdminIds:output_type -> account.service.v1.GetAdminIdsResponse
+	6,  // [6:11] is the sub-list for method output_type
+	1,  // [1:6] is the sub-list for method input_type
+	1,  // [1:1] is the sub-list for extension type_name
+	1,  // [1:1] is the sub-list for extension extendee
+	0,  // [0:1] is the sub-list for field type_name
 }
 
 func init() { file_account_api_account_proto_init() }
@@ -620,15 +704,15 @@ func file_account_api_account_proto_init() {
 		return
 	}
 	file_account_api_account_proto_msgTypes[0].OneofWrappers = []any{}
-	file_account_api_account_proto_msgTypes[5].OneofWrappers = []any{}
-	file_account_api_account_proto_msgTypes[7].OneofWrappers = []any{}
+	file_account_api_account_proto_msgTypes[6].OneofWrappers = []any{}
+	file_account_api_account_proto_msgTypes[8].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_account_api_account_proto_rawDesc), len(file_account_api_account_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   10,
+			NumMessages:   11,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

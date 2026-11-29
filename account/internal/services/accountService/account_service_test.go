@@ -12,13 +12,15 @@ type AccountServiceSuite struct {
 	ctx            context.Context
 	userStorage    *mocks.UserStorage
 	accountService *AccountService
+	adoptionClient *mocks.AdoptionClient
 }
 
 
 func (s *AccountServiceSuite) SetupTest() {
 	s.userStorage = mocks.NewUserStorage(s.T())
+	s.adoptionClient = mocks.NewAdoptionClient(s.T())
 	s.ctx = context.Background()
-	s.accountService = NewAccountService(s.userStorage, 5, 150, 254, 8, 72)
+	s.accountService = NewAccountService(s.userStorage, s.adoptionClient, 5, 150, 254, 8, 72)
 }
 
 func TestAccountServiceSuite(t *testing.T) {

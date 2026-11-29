@@ -11,15 +11,20 @@ func (a *AccountServiceAPI) GetProfile(ctx context.Context, req *account_api.Get
         return nil, err
     }
 
-    profile, err := a.accountService.GetProfile(ctx, userID)
+    profile, err := a.accountService.GetProfileWithStats(ctx, userID)
     if err != nil {
         return nil, err
     }
 
-    return &account_api.GetProfileResponse{
-        Id: profile.ID,
-        FullName: profile.FullName,
-        Email: profile.Email,
-        Phone: profile.Phone,
-        Role: profile.Role}, nil
+	return &account_api.GetProfileResponse{
+        Id: profile.Profile.ID,
+        FullName: profile.Profile.FullName,
+        Email: profile.Profile.Email,
+        Phone: profile.Profile.Phone,
+        Role: profile.Profile.Role,
+        Stats: &account_api.ApplicationStats{
+            Total: profile.Stats.Total,
+            Pending: profile.Stats.Pending,
+            Approved: profile.Stats.Approved,
+            Rejected: profile.Stats.Rejected}}, nil
 }
