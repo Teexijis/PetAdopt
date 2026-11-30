@@ -18,6 +18,7 @@ type adoptionServiceInterface interface {
     ApproveRequest(ctx context.Context, requestID int64) error
     RejectRequest(ctx context.Context, requestID int64) error
     GetUserApplicationStats(ctx context.Context, userID int64) (*models.ApplicationStats, error)
+	GetUserProfile(ctx context.Context, userID int64) (*models.UserProfile, error)
 }
 
 type AdoptionServiceAPI struct {

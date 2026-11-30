@@ -8,3 +8,4 @@ packages:
             structname: "{{.InterfaceName}}"
         interfaces:
             AdoptionStorage:
+            AccountClient:

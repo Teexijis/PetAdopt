@@ -40,7 +40,17 @@ func (s *AdoptionServiceAPI) GetAdoptionRequestByID(ctx context.Context, req *ad
         return nil, status.Error(codes.PermissionDenied, "недостаточно прав")
     }
 
-    return &adoption_api.GetAdoptionRequestByIDResponse{Request: mapAdoptionRequestResponse(request)}, nil
+	response := &adoption_api.GetAdoptionRequestByIDResponse{Request: mapAdoptionRequestResponse(request)}
+
+	if role == "admin" {
+        profile, err := s.adoptionService.GetUserProfile(ctx, request.UserID)
+        if err != nil {
+            return nil, err
+        }
+
+		response.Profile = &proto_models.UserProfileModel{FullName: profile.FullName, Email: profile.Email, Phone: profile.Phone}
+	}
+	return response, nil
 }
 
 func (s *AdoptionServiceAPI) GetRequestsByUserID(ctx context.Context, req *adoption_api.GetRequestsByUserIDRequest) (*adoption_api.GetRequestsResponse, error) {

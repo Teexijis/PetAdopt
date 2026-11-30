@@ -6,6 +6,7 @@ import "google/api/annotations.proto";
 import "models/animal.proto";
 import "models/adoption_request.proto";
 import "models/stats.proto";
+import "models/user_profile.proto";
 
 service AdoptionService {
     rpc AddAnimal(AddAnimalRequest) returns (AddAnimalResponse) {
@@ -117,6 +118,7 @@ message GetAdoptionRequestByIDRequest {
 
 message GetAdoptionRequestByIDResponse {
     adoption.models.v1.AdoptionRequestModel request = 1;
+    adoption.models.v1.UserProfileModel profile = 2;
 }
 
 message GetRequestsByUserIDRequest {}

@@ -14,7 +14,8 @@ func main() {
     }
     adoptionStorage := bootstrap.InitPGStorage(cfg)
     defer adoptionStorage.Close()
-    adoptionService := bootstrap.InitAdoptionService(adoptionStorage)
+	accountClient := bootstrap.InitAccountClient("localhost:50051")
+    adoptionService := bootstrap.InitAdoptionService(adoptionStorage, accountClient)
     adoptionAPI := bootstrap.InitAdoptionServiceAPI(adoptionService, cfg)
     bootstrap.AppRun(*adoptionAPI)
 }

@@ -31,7 +31,8 @@ protoc -I ./api \
   --go_out=./adoption/internal/pb --go_opt=paths=source_relative \
   --go-grpc_out=./adoption/internal/pb --go-grpc_opt=paths=source_relative \
   ./api/adoption_api/adoption.proto ./api/models/animal.proto \
-  ./api/models/adoption_request.proto ./api/models/stats.proto
+  ./api/models/adoption_request.proto ./api/models/stats.proto \
+  ./api/models/user_profile.proto
 
 # grpc-gateway
 protoc -I ./api \
@@ -58,8 +59,10 @@ protoc -I ./api \
   --go-grpc_opt=Mmodels/animal.proto=github.com/Teexijis/PetAdopt/account/internal/pb/models \
   --go-grpc_opt=Mmodels/adoption_request.proto=github.com/Teexijis/PetAdopt/account/internal/pb/models \
   --go-grpc_opt=Mmodels/stats.proto=github.com/Teexijis/PetAdopt/account/internal/pb/models \
+  --go_opt=Mmodels/user_profile.proto=github.com/Teexijis/PetAdopt/account/internal/pb/models \
+  --go-grpc_opt=Mmodels/user_profile.proto=github.com/Teexijis/PetAdopt/account/internal/pb/models \
   ./api/adoption_api/adoption.proto ./api/models/animal.proto \
-  ./api/models/adoption_request.proto ./api/models/stats.proto
+  ./api/models/adoption_request.proto ./api/models/stats.proto ./api/models/user_profile.proto
 
 
 # rpc-клиент для adoption сервиса

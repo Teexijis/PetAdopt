@@ -502,6 +502,7 @@ func (x *GetAdoptionRequestByIDRequest) GetId() int64 {
 type GetAdoptionRequestByIDResponse struct {
 	state         protoimpl.MessageState       `protogen:"open.v1"`
 	Request       *models.AdoptionRequestModel `protobuf:"bytes,1,opt,name=request,proto3" json:"request,omitempty"`
+	Profile       *models.UserProfileModel     `protobuf:"bytes,2,opt,name=profile,proto3" json:"profile,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -539,6 +540,13 @@ func (*GetAdoptionRequestByIDResponse) Descriptor() ([]byte, []int) {
 func (x *GetAdoptionRequestByIDResponse) GetRequest() *models.AdoptionRequestModel {
 	if x != nil {
 		return x.Request
+	}
+	return nil
+}
+
+func (x *GetAdoptionRequestByIDResponse) GetProfile() *models.UserProfileModel {
+	if x != nil {
+		return x.Profile
 	}
 	return nil
 }
@@ -867,7 +875,7 @@ var File_adoption_api_adoption_proto protoreflect.FileDescriptor
 
 const file_adoption_api_adoption_proto_rawDesc = "" +
 	"\n" +
-	"\x1badoption_api/adoption.proto\x12\vadoption.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x13models/animal.proto\x1a\x1dmodels/adoption_request.proto\x1a\x12models/stats.proto\"Q\n" +
+	"\x1badoption_api/adoption.proto\x12\vadoption.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x13models/animal.proto\x1a\x1dmodels/adoption_request.proto\x1a\x12models/stats.proto\x1a\x19models/user_profile.proto\"Q\n" +
 	"\x10AddAnimalRequest\x12=\n" +
 	"\x06animal\x18\x01 \x01(\v2%.adoption.models.v1.AnimalUpsertModelR\x06animal\"#\n" +
 	"\x11AddAnimalResponse\x12\x0e\n" +
@@ -888,9 +896,10 @@ const file_adoption_api_adoption_proto_rawDesc = "" +
 	"\x1aAddAdoptionRequestResponse\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\"/\n" +
 	"\x1dGetAdoptionRequestByIDRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\x03R\x02id\"d\n" +
+	"\x02id\x18\x01 \x01(\x03R\x02id\"\xa4\x01\n" +
 	"\x1eGetAdoptionRequestByIDResponse\x12B\n" +
-	"\arequest\x18\x01 \x01(\v2(.adoption.models.v1.AdoptionRequestModelR\arequest\"\x1c\n" +
+	"\arequest\x18\x01 \x01(\v2(.adoption.models.v1.AdoptionRequestModelR\arequest\x12>\n" +
+	"\aprofile\x18\x02 \x01(\v2$.adoption.models.v1.UserProfileModelR\aprofile\"\x1c\n" +
 	"\x1aGetRequestsByUserIDRequest\"\x17\n" +
 	"\x15GetAllRequestsRequest\"[\n" +
 	"\x13GetRequestsResponse\x12D\n" +
@@ -957,7 +966,8 @@ var file_adoption_api_adoption_proto_goTypes = []any{
 	(*models.AnimalModel)(nil),                // 21: adoption.models.v1.AnimalModel
 	(*models.AdoptionRequestCreateModel)(nil), // 22: adoption.models.v1.AdoptionRequestCreateModel
 	(*models.AdoptionRequestModel)(nil),       // 23: adoption.models.v1.AdoptionRequestModel
-	(*models.ApplicationStatsModel)(nil),      // 24: adoption.models.v1.ApplicationStatsModel
+	(*models.UserProfileModel)(nil),           // 24: adoption.models.v1.UserProfileModel
+	(*models.ApplicationStatsModel)(nil),      // 25: adoption.models.v1.ApplicationStatsModel
 }
 var file_adoption_api_adoption_proto_depIdxs = []int32{
 	20, // 0: adoption.v1.AddAnimalRequest.animal:type_name -> adoption.models.v1.AnimalUpsertModel
@@ -966,34 +976,35 @@ var file_adoption_api_adoption_proto_depIdxs = []int32{
 	20, // 3: adoption.v1.UpdateAnimalRequest.animal:type_name -> adoption.models.v1.AnimalUpsertModel
 	22, // 4: adoption.v1.AddAdoptionRequestRequest.request:type_name -> adoption.models.v1.AdoptionRequestCreateModel
 	23, // 5: adoption.v1.GetAdoptionRequestByIDResponse.request:type_name -> adoption.models.v1.AdoptionRequestModel
-	23, // 6: adoption.v1.GetRequestsResponse.requests:type_name -> adoption.models.v1.AdoptionRequestModel
-	0,  // 7: adoption.v1.AdoptionService.AddAnimal:input_type -> adoption.v1.AddAnimalRequest
-	2,  // 8: adoption.v1.AdoptionService.GetAnimals:input_type -> adoption.v1.GetAnimalsRequest
-	4,  // 9: adoption.v1.AdoptionService.GetAnimalByID:input_type -> adoption.v1.GetAnimalByIDRequest
-	6,  // 10: adoption.v1.AdoptionService.UpdateAnimal:input_type -> adoption.v1.UpdateAnimalRequest
-	8,  // 11: adoption.v1.AdoptionService.AddAdoptionRequest:input_type -> adoption.v1.AddAdoptionRequestRequest
-	10, // 12: adoption.v1.AdoptionService.GetAdoptionRequestByID:input_type -> adoption.v1.GetAdoptionRequestByIDRequest
-	12, // 13: adoption.v1.AdoptionService.GetRequestsByUserID:input_type -> adoption.v1.GetRequestsByUserIDRequest
-	13, // 14: adoption.v1.AdoptionService.GetAllRequests:input_type -> adoption.v1.GetAllRequestsRequest
-	15, // 15: adoption.v1.AdoptionService.ApproveRequest:input_type -> adoption.v1.ApproveRequestRequest
-	17, // 16: adoption.v1.AdoptionService.RejectRequest:input_type -> adoption.v1.RejectRequestRequest
-	19, // 17: adoption.v1.AdoptionService.GetUserApplicationStats:input_type -> adoption.v1.GetUserApplicationStatsRequest
-	1,  // 18: adoption.v1.AdoptionService.AddAnimal:output_type -> adoption.v1.AddAnimalResponse
-	3,  // 19: adoption.v1.AdoptionService.GetAnimals:output_type -> adoption.v1.GetAnimalsResponse
-	5,  // 20: adoption.v1.AdoptionService.GetAnimalByID:output_type -> adoption.v1.GetAnimalByIDResponse
-	7,  // 21: adoption.v1.AdoptionService.UpdateAnimal:output_type -> adoption.v1.UpdateAnimalResponse
-	9,  // 22: adoption.v1.AdoptionService.AddAdoptionRequest:output_type -> adoption.v1.AddAdoptionRequestResponse
-	11, // 23: adoption.v1.AdoptionService.GetAdoptionRequestByID:output_type -> adoption.v1.GetAdoptionRequestByIDResponse
-	14, // 24: adoption.v1.AdoptionService.GetRequestsByUserID:output_type -> adoption.v1.GetRequestsResponse
-	14, // 25: adoption.v1.AdoptionService.GetAllRequests:output_type -> adoption.v1.GetRequestsResponse
-	16, // 26: adoption.v1.AdoptionService.ApproveRequest:output_type -> adoption.v1.ApproveRequestResponse
-	18, // 27: adoption.v1.AdoptionService.RejectRequest:output_type -> adoption.v1.RejectRequestResponse
-	24, // 28: adoption.v1.AdoptionService.GetUserApplicationStats:output_type -> adoption.models.v1.ApplicationStatsModel
-	18, // [18:29] is the sub-list for method output_type
-	7,  // [7:18] is the sub-list for method input_type
-	7,  // [7:7] is the sub-list for extension type_name
-	7,  // [7:7] is the sub-list for extension extendee
-	0,  // [0:7] is the sub-list for field type_name
+	24, // 6: adoption.v1.GetAdoptionRequestByIDResponse.profile:type_name -> adoption.models.v1.UserProfileModel
+	23, // 7: adoption.v1.GetRequestsResponse.requests:type_name -> adoption.models.v1.AdoptionRequestModel
+	0,  // 8: adoption.v1.AdoptionService.AddAnimal:input_type -> adoption.v1.AddAnimalRequest
+	2,  // 9: adoption.v1.AdoptionService.GetAnimals:input_type -> adoption.v1.GetAnimalsRequest
+	4,  // 10: adoption.v1.AdoptionService.GetAnimalByID:input_type -> adoption.v1.GetAnimalByIDRequest
+	6,  // 11: adoption.v1.AdoptionService.UpdateAnimal:input_type -> adoption.v1.UpdateAnimalRequest
+	8,  // 12: adoption.v1.AdoptionService.AddAdoptionRequest:input_type -> adoption.v1.AddAdoptionRequestRequest
+	10, // 13: adoption.v1.AdoptionService.GetAdoptionRequestByID:input_type -> adoption.v1.GetAdoptionRequestByIDRequest
+	12, // 14: adoption.v1.AdoptionService.GetRequestsByUserID:input_type -> adoption.v1.GetRequestsByUserIDRequest
+	13, // 15: adoption.v1.AdoptionService.GetAllRequests:input_type -> adoption.v1.GetAllRequestsRequest
+	15, // 16: adoption.v1.AdoptionService.ApproveRequest:input_type -> adoption.v1.ApproveRequestRequest
+	17, // 17: adoption.v1.AdoptionService.RejectRequest:input_type -> adoption.v1.RejectRequestRequest
+	19, // 18: adoption.v1.AdoptionService.GetUserApplicationStats:input_type -> adoption.v1.GetUserApplicationStatsRequest
+	1,  // 19: adoption.v1.AdoptionService.AddAnimal:output_type -> adoption.v1.AddAnimalResponse
+	3,  // 20: adoption.v1.AdoptionService.GetAnimals:output_type -> adoption.v1.GetAnimalsResponse
+	5,  // 21: adoption.v1.AdoptionService.GetAnimalByID:output_type -> adoption.v1.GetAnimalByIDResponse
+	7,  // 22: adoption.v1.AdoptionService.UpdateAnimal:output_type -> adoption.v1.UpdateAnimalResponse
+	9,  // 23: adoption.v1.AdoptionService.AddAdoptionRequest:output_type -> adoption.v1.AddAdoptionRequestResponse
+	11, // 24: adoption.v1.AdoptionService.GetAdoptionRequestByID:output_type -> adoption.v1.GetAdoptionRequestByIDResponse
+	14, // 25: adoption.v1.AdoptionService.GetRequestsByUserID:output_type -> adoption.v1.GetRequestsResponse
+	14, // 26: adoption.v1.AdoptionService.GetAllRequests:output_type -> adoption.v1.GetRequestsResponse
+	16, // 27: adoption.v1.AdoptionService.ApproveRequest:output_type -> adoption.v1.ApproveRequestResponse
+	18, // 28: adoption.v1.AdoptionService.RejectRequest:output_type -> adoption.v1.RejectRequestResponse
+	25, // 29: adoption.v1.AdoptionService.GetUserApplicationStats:output_type -> adoption.models.v1.ApplicationStatsModel
+	19, // [19:30] is the sub-list for method output_type
+	8,  // [8:19] is the sub-list for method input_type
+	8,  // [8:8] is the sub-list for extension type_name
+	8,  // [8:8] is the sub-list for extension extendee
+	0,  // [0:8] is the sub-list for field type_name
 }
 
 func init() { file_adoption_api_adoption_proto_init() }

@@ -119,3 +119,22 @@ func (s *AdoptionServiceSuite) TestRejectRequestAlreadyRejected() {
 
     assert.Check(s.T(), err != nil)
 }
+
+
+func (s *AdoptionServiceSuite) TestGetUserProfileSuccess() {
+    phone := "+79999576235"
+    profile := &models.UserProfile{FullName: "Катя Сидорова", Email: "sidorova@mail.com", Phone: &phone}
+    s.accountClient.EXPECT().GetUserProfile(s.ctx, int64(1)).Return(profile, nil)
+    result, err := s.adoptionService.GetUserProfile(s.ctx, int64(1))
+    assert.NilError(s.T(), err)
+    assert.DeepEqual(s.T(), result, profile)
+}
+
+func (s *AdoptionServiceSuite) TestGetUserProfileWithoutPhone() {
+    profile := &models.UserProfile{FullName: "Катя Сидорова", Email: "sidorova@mail.com", Phone: nil}
+    s.accountClient.EXPECT().GetUserProfile(s.ctx, int64(1)).Return(profile, nil)
+    result, err := s.adoptionService.GetUserProfile(s.ctx, int64(1))
+
+    assert.NilError(s.T(), err)
+    assert.DeepEqual(s.T(), result, profile)
+}

@@ -57,3 +57,7 @@ func (service *AdoptionService) RejectRequest(ctx context.Context, requestID int
 	}
 	return nil
 }
+
+func (service *AdoptionService) GetUserProfile(ctx context.Context, userID int64) (*models.UserProfile, error) {
+    return service.accountClient.GetUserProfile(ctx, userID)
+}

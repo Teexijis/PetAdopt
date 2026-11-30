@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+package adoption.models.v1;
+option go_package = "github.com/Teexijis/PetAdopt/adoption/internal/pb/models";
+
+message UserProfileModel {
+    string full_name = 1;
+    string email = 2;
+    optional string phone = 3;
+}

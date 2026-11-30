@@ -483,6 +483,9 @@
       "properties": {
         "request": {
           "$ref": "#/definitions/v1AdoptionRequestModel"
+        },
+        "profile": {
+          "$ref": "#/definitions/v1UserProfileModel"
         }
       }
     },
@@ -523,6 +526,20 @@
     },
     "v1UpdateAnimalResponse": {
       "type": "object"
+    },
+    "v1UserProfileModel": {
+      "type": "object",
+      "properties": {
+        "fullName": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "phone": {
+          "type": "string"
+        }
+      }
     }
   }
 }

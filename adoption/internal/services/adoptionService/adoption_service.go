@@ -19,11 +19,17 @@ type AdoptionStorage interface {
     GetUserApplicationStats(ctx context.Context, userID int64) (*models.ApplicationStats, error)
 }
 
-type AdoptionService struct {
-    adoptionStorage AdoptionStorage
+type AccountClient interface {
+    GetUserProfile(ctx context.Context, userID int64) (*models.UserProfile, error)
 }
 
-func NewAdoptionService(adoptionStorage AdoptionStorage) *AdoptionService {
+type AdoptionService struct {
+    adoptionStorage AdoptionStorage
+	accountClient AccountClient
+}
+
+func NewAdoptionService(adoptionStorage AdoptionStorage, accountClient AccountClient) *AdoptionService {
     return &AdoptionService{
-        adoptionStorage: adoptionStorage}
+        adoptionStorage: adoptionStorage,
+		accountClient: accountClient}
 }

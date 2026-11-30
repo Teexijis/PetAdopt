@@ -5,6 +5,6 @@ import (
     "github.com/Teexijis/PetAdopt/adoption/internal/storage/pgstorage"
 )
 
-func InitAdoptionService(storage *pgstorage.PGstorage) *adoptionService.AdoptionService {
-    return adoptionService.NewAdoptionService(storage)
+func InitAdoptionService(storage *pgstorage.PGstorage, accountClient adoptionService.AccountClient) *adoptionService.AdoptionService {
+    return adoptionService.NewAdoptionService(storage, accountClient)
 }
