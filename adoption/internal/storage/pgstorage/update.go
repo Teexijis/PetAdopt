@@ -61,10 +61,10 @@ func (storage *PGstorage) updateRequestStatusQuery(requestID int64, status strin
     return q
 }
 
-func (storage *PGstorage) ApproveRequest(ctx context.Context, requestID int64) error {
+func (storage *PGstorage) ApproveRequest(ctx context.Context, requestID int64) (int64, error) {
     tx, err := storage.db.Begin(ctx)
     if err != nil {
-        return errors.Wrap(err, "ошибка начала транзакции")
+        return 0, errors.Wrap(err, "ошибка начала транзакции")
     }
     defer tx.Rollback(ctx)
 
@@ -74,13 +74,13 @@ func (storage *PGstorage) ApproveRequest(ctx context.Context, requestID int64) e
 
     query, args, err := animalIDQuery.ToSql()
     if err != nil {
-        return errors.Wrap(err, "ошибка формирования запроса")
+        return 0, errors.Wrap(err, "ошибка формирования запроса")
     }
 
     var animalID int64
     err = tx.QueryRow(ctx, query, args...).Scan(&animalID)
     if err != nil {
-        return errors.Wrap(err, "ошибка получения животного заявки")
+        return 0, errors.Wrap(err, "ошибка получения животного заявки")
     }
 
     // статус животного меняется на adopted
@@ -89,15 +89,15 @@ func (storage *PGstorage) ApproveRequest(ctx context.Context, requestID int64) e
 
     query, args, err = animalQuery.ToSql()
     if err != nil {
-        return errors.Wrap(err, "ошибка формирования запроса")
+        return 0, errors.Wrap(err, "ошибка формирования запроса")
     }
 
     result, err := tx.Exec(ctx, query, args...)
     if err != nil {
-        return errors.Wrap(err, "ошибка изменения статуса животного")
+        return 0, errors.Wrap(err, "ошибка изменения статуса животного")
     }
 	if result.RowsAffected() == 0 {
-		return errors.New("животное недоступно")
+		return 0, errors.New("животное недоступно")
 	}
 
     approveQuery := squirrel.Update(requestsTableName).Set(RequestStatusColumnName, models.RequestStatusApproved).
@@ -105,15 +105,15 @@ func (storage *PGstorage) ApproveRequest(ctx context.Context, requestID int64) e
 
     query, args, err = approveQuery.ToSql()
     if err != nil {
-        return errors.Wrap(err, "ошибка формирования запроса")
+        return 0, errors.Wrap(err, "ошибка формирования запроса")
     }
 
     result, err = tx.Exec(ctx, query, args...)
     if err != nil {
-        return errors.Wrap(err, "ошибка одобрения заявки")
+        return 0, errors.Wrap(err, "ошибка одобрения заявки")
     }
     if result.RowsAffected() == 0 {
-        return errors.New("заявка уже рассмотрена")
+        return 0, errors.New("заявка уже рассмотрена")
     }
 
     // отклонение остальных заявок на пристроенное животное
@@ -123,16 +123,16 @@ func (storage *PGstorage) ApproveRequest(ctx context.Context, requestID int64) e
 
     query, args, err = rejectQuery.ToSql()
     if err != nil {
-        return errors.Wrap(err, "ошибка формирования запроса")
+        return 0, errors.Wrap(err, "ошибка формирования запроса")
     }
     _, err = tx.Exec(ctx, query, args...)
     if err != nil {
-        return errors.Wrap(err, "ошибка отклонения остальных заявок")
+        return 0, errors.Wrap(err, "ошибка отклонения остальных заявок")
     }
 
     err = tx.Commit(ctx)
     if err != nil {
-        return errors.Wrap(err, "ошибка подтверждения транзакции")
+        return 0, errors.Wrap(err, "ошибка подтверждения транзакции")
     }
-    return nil
+    return animalID, nil
 }

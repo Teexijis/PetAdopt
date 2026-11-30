@@ -4,10 +4,12 @@ import (
 	"fmt"
 	"os"
 	"go.yaml.in/yaml/v4"
+	"time"
 )
 
 type Config struct {
 	Database DatabaseConfig `yaml:"database"`
+	Redis RedisConfig `yaml:"redis"`
 	JWT JWTConfig `yaml:"-"`
 }
 
@@ -23,6 +25,12 @@ type DatabaseConfig struct {
 // из env
 type JWTConfig struct {
     Secret string
+}
+
+type RedisConfig struct {
+    Host string `yaml:"host"`
+    Port int `yaml:"port"`
+    TTL time.Duration `yaml:"ttl"`
 }
 
 func LoadConfig(filename string) (*Config, error) {

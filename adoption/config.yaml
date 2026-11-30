@@ -3,3 +3,8 @@ database:
   port: 5434
   name: "adoptions"
   ssl_mode: "disable"
+
+redis:
+  host: "localhost"
+  port: 6379
+  ttl: 15m

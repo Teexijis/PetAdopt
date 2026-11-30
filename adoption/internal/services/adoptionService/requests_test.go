@@ -73,7 +73,8 @@ func (s *AdoptionServiceSuite) TestGetAllRequestsSuccess() {
 }
 
 func (s *AdoptionServiceSuite) TestApproveRequestSuccess() {
-    s.adoptionStorage.EXPECT().ApproveRequest(s.ctx, int64(10)).Return(nil)
+    s.adoptionStorage.EXPECT().ApproveRequest(s.ctx, int64(10)).Return(int64(1), nil)
+	s.animalCache.EXPECT().DeleteAnimal(s.ctx, int64(1)).Return(nil)
     err := s.adoptionService.ApproveRequest(s.ctx, 10)
 
     assert.NilError(s.T(), err)
@@ -81,8 +82,8 @@ func (s *AdoptionServiceSuite) TestApproveRequestSuccess() {
 
 func (s *AdoptionServiceSuite) TestApproveRequestError() {
     wantErr := errors.New("животное недоступно")
-    s.adoptionStorage.EXPECT().ApproveRequest(s.ctx, int64(88)).Return(wantErr)
-    err := s.adoptionService.ApproveRequest(s.ctx, 88)
+    s.adoptionStorage.EXPECT().ApproveRequest(s.ctx, int64(88)).Return(int64(0), wantErr)
+	err := s.adoptionService.ApproveRequest(s.ctx, 88)
 
     assert.ErrorIs(s.T(), err, wantErr)
 }

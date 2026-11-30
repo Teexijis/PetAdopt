@@ -2,6 +2,7 @@ package adoptionService
 
 import (
     "context"
+	"log"
     "github.com/Teexijis/PetAdopt/adoption/internal/models"
     "github.com/pkg/errors"
 )
@@ -38,7 +39,17 @@ func (service *AdoptionService) GetAllRequests(ctx context.Context) ([]*models.A
 }
 
 func (service *AdoptionService) ApproveRequest(ctx context.Context, requestID int64) error {
-    return service.adoptionStorage.ApproveRequest(ctx, requestID)
+    animalID, err := service.adoptionStorage.ApproveRequest(ctx, requestID)
+    if err != nil {
+        return err
+    }
+
+    err = service.animalCache.DeleteAnimal(ctx, animalID)
+    if err != nil {
+        log.Printf("ошибка удаления животного %d из redis: %v", animalID, err)
+    }
+
+    return nil
 }
 
 func (service *AdoptionService) RejectRequest(ctx context.Context, requestID int64) error {
