@@ -4,13 +4,15 @@ import (
     "errors"
     "github.com/Teexijis/PetAdopt/adoption/internal/models"
     "gotest.tools/v3/assert"
+	"github.com/stretchr/testify/mock"
 )
 
 func (s *AdoptionServiceSuite) TestAddAdoptionRequestSuccess() {
     request := &models.AdoptionRequest{AnimalID: 1, UserID: 5, ContactPhone: "+79966427470", Housing: "Квартира", PetExperience: "Есть опыт"}
-    animal := &models.Animal{ID: 1, Status: models.AnimalStatusAvailable}
+    animal := &models.Animal{ID: 1, Name: "Rex", Status: models.AnimalStatusAvailable}
     s.adoptionStorage.EXPECT().GetAnimalByID(s.ctx, int64(1)).Return(animal, nil)
     s.adoptionStorage.EXPECT().AddAdoptionRequest(s.ctx, request).Return(int64(7), nil)
+	s.eventProducer.EXPECT().SendEvent(s.ctx, "adoption.events", mock.Anything, mock.Anything).Return(nil)
     requestID, err := s.adoptionService.AddAdoptionRequest(s.ctx, request)
 
     assert.NilError(s.T(), err)
@@ -73,8 +75,11 @@ func (s *AdoptionServiceSuite) TestGetAllRequestsSuccess() {
 }
 
 func (s *AdoptionServiceSuite) TestApproveRequestSuccess() {
-    s.adoptionStorage.EXPECT().ApproveRequest(s.ctx, int64(10)).Return(int64(1), nil)
+	result := &models.ApproveRequestResult{AnimalID: 1, AnimalName: "Rex", ApprovedUserID: 5, RejectedUserIDs: []int64{7, 8}}
+    s.adoptionStorage.EXPECT().ApproveRequest(s.ctx, int64(10)).Return(result, nil)
 	s.animalCache.EXPECT().DeleteAnimal(s.ctx, int64(1)).Return(nil)
+	s.eventProducer.EXPECT().SendEvent(s.ctx, "adoption.events", mock.Anything, mock.Anything).Return(nil)
+    s.eventProducer.EXPECT().SendEvent(s.ctx, "animal.events", mock.Anything, mock.Anything).Return(nil)
     err := s.adoptionService.ApproveRequest(s.ctx, 10)
 
     assert.NilError(s.T(), err)
@@ -82,16 +87,19 @@ func (s *AdoptionServiceSuite) TestApproveRequestSuccess() {
 
 func (s *AdoptionServiceSuite) TestApproveRequestError() {
     wantErr := errors.New("животное недоступно")
-    s.adoptionStorage.EXPECT().ApproveRequest(s.ctx, int64(88)).Return(int64(0), wantErr)
+    s.adoptionStorage.EXPECT().ApproveRequest(s.ctx, int64(88)).Return(nil, wantErr)
 	err := s.adoptionService.ApproveRequest(s.ctx, 88)
 
     assert.ErrorIs(s.T(), err, wantErr)
 }
 
 func (s *AdoptionServiceSuite) TestRejectRequestSuccess() {
-    request := &models.AdoptionRequest{ID: 10, Status: models.RequestStatusPending}
+    request := &models.AdoptionRequest{ID: 10, AnimalID: 1, UserID: 5, Status: models.RequestStatusPending}
+	animal := &models.Animal{ID: 1, Name: "Rex", Status: models.AnimalStatusAvailable}
     s.adoptionStorage.EXPECT().GetAdoptionRequestByID(s.ctx, int64(10)).Return(request, nil)
+    s.adoptionStorage.EXPECT().GetAnimalByID(s.ctx, int64(1)).Return(animal, nil)
     s.adoptionStorage.EXPECT().UpdateRequestStatus(s.ctx, int64(10), models.RequestStatusRejected).Return(nil)
+	s.eventProducer.EXPECT().SendEvent(s.ctx, "adoption.events", mock.Anything, mock.Anything).Return(nil)
     err := s.adoptionService.RejectRequest(s.ctx, 10)
 
     assert.NilError(s.T(), err)
@@ -138,4 +146,17 @@ func (s *AdoptionServiceSuite) TestGetUserProfileWithoutPhone() {
 
     assert.NilError(s.T(), err)
     assert.DeepEqual(s.T(), result, profile)
+}
+
+func (s *AdoptionServiceSuite) TestAddAdoptionRequestKafkaError() {
+    request := &models.AdoptionRequest{AnimalID: 1, UserID: 5, ContactPhone: "+79966427470", Housing: "Квартира", PetExperience: "Есть опыт"}
+    animal := &models.Animal{ID: 1, Name: "Rex", Status: models.AnimalStatusAvailable}
+    wantErr := errors.New("kafka недоступна")
+    s.adoptionStorage.EXPECT().GetAnimalByID(s.ctx, int64(1)).Return(animal, nil)
+    s.adoptionStorage.EXPECT().AddAdoptionRequest(s.ctx, request).Return(int64(7), nil)
+    s.eventProducer.EXPECT().SendEvent(s.ctx, "adoption.events", mock.Anything, mock.Anything).Return(wantErr)
+    requestID, err := s.adoptionService.AddAdoptionRequest(s.ctx, request)
+
+    assert.NilError(s.T(), err)
+    assert.Equal(s.T(), requestID, int64(7))
 }

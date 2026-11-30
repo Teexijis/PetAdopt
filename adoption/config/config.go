@@ -10,6 +10,7 @@ import (
 type Config struct {
 	Database DatabaseConfig `yaml:"database"`
 	Redis RedisConfig `yaml:"redis"`
+	Kafka KafkaConfig `yaml:"kafka"`
 	JWT JWTConfig `yaml:"-"`
 }
 
@@ -31,6 +32,13 @@ type RedisConfig struct {
     Host string `yaml:"host"`
     Port int `yaml:"port"`
     TTL time.Duration `yaml:"ttl"`
+}
+
+type KafkaConfig struct {
+    Host string `yaml:"host"`
+    Port int `yaml:"port"`
+    AdoptionTopicName string `yaml:"adoption_topic_name"`
+    AnimalTopicName string `yaml:"animal_topic_name"`
 }
 
 func LoadConfig(filename string) (*Config, error) {

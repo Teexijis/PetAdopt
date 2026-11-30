@@ -16,8 +16,10 @@ func main() {
     defer adoptionStorage.Close()
 	redisStorage := bootstrap.InitRedisStorage(cfg)
     defer redisStorage.Close()
+	kafkaProducer := bootstrap.InitKafkaProducer(cfg)
+	defer kafkaProducer.Close()
 	accountClient := bootstrap.InitAccountClient("localhost:50051")
-    adoptionService := bootstrap.InitAdoptionService(adoptionStorage, accountClient, redisStorage)
+    adoptionService := bootstrap.InitAdoptionService(adoptionStorage, accountClient, redisStorage, kafkaProducer, cfg)
     adoptionAPI := bootstrap.InitAdoptionServiceAPI(adoptionService, cfg)
     bootstrap.AppRun(*adoptionAPI)
 }

@@ -15,7 +15,7 @@ type AdoptionStorage interface {
     GetRequestsByUserID(ctx context.Context, userID int64) ([]*models.AdoptionRequest, error)
     GetAllRequests(ctx context.Context) ([]*models.AdoptionRequest, error)
     UpdateRequestStatus(ctx context.Context, requestID int64, status string) error
-    ApproveRequest(ctx context.Context, requestID int64) (int64, error)
+    ApproveRequest(ctx context.Context, requestID int64) (*models.ApproveRequestResult, error)
     GetUserApplicationStats(ctx context.Context, userID int64) (*models.ApplicationStats, error)
 }
 
@@ -29,15 +29,26 @@ type AnimalCache interface {
     DeleteAnimal(ctx context.Context, id int64) error
 }
 
+type EventProducer interface {
+    SendEvent(ctx context.Context, topic string, eventID string, event interface{}) error
+}
+
 type AdoptionService struct {
     adoptionStorage AdoptionStorage
 	accountClient AccountClient
 	animalCache AnimalCache
+	eventProducer EventProducer
+    adoptionTopic string
+    animalTopic string
 }
 
-func NewAdoptionService(adoptionStorage AdoptionStorage, accountClient AccountClient, animalCache AnimalCache) *AdoptionService {
+func NewAdoptionService(adoptionStorage AdoptionStorage, accountClient AccountClient, animalCache AnimalCache,
+	eventProducer EventProducer, adoptionTopic string, animalTopic string) *AdoptionService {
     return &AdoptionService{
         adoptionStorage: adoptionStorage,
 		accountClient: accountClient,
-		animalCache: animalCache}
+		animalCache: animalCache,
+		eventProducer:   eventProducer,
+        adoptionTopic:   adoptionTopic,
+        animalTopic:     animalTopic}
 }

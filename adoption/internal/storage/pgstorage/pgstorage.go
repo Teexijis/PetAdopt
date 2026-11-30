@@ -72,6 +72,18 @@ func (s *PGstorage) initTables() error {
     if err != nil {
         return errors.Wrap(err, "ошибка создания таблицы adoption_requests")
     }
+
+    sql = fmt.Sprintf(`
+        CREATE UNIQUE INDEX IF NOT EXISTS unique_pending_request
+        ON %s (%s, %s)
+        WHERE %s = 'pending'
+    `, requestsTableName, RequestUserIDColumnName, RequestAnimalIDColumnName, RequestStatusColumnName)
+
+    _, err = s.db.Exec(context.Background(), sql)
+    if err != nil {
+        return errors.Wrap(err, "ошибка создания уникального индекса заявок")
+    }
+
     return nil
 }
 

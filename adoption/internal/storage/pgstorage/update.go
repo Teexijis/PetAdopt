@@ -61,10 +61,10 @@ func (storage *PGstorage) updateRequestStatusQuery(requestID int64, status strin
     return q
 }
 
-func (storage *PGstorage) ApproveRequest(ctx context.Context, requestID int64) (int64, error) {
+func (storage *PGstorage) ApproveRequest(ctx context.Context, requestID int64) (*models.ApproveRequestResult, error) {
     tx, err := storage.db.Begin(ctx)
     if err != nil {
-        return 0, errors.Wrap(err, "ошибка начала транзакции")
+        return nil, errors.Wrap(err, "ошибка начала транзакции")
     }
     defer tx.Rollback(ctx)
 
@@ -74,65 +74,84 @@ func (storage *PGstorage) ApproveRequest(ctx context.Context, requestID int64) (
 
     query, args, err := animalIDQuery.ToSql()
     if err != nil {
-        return 0, errors.Wrap(err, "ошибка формирования запроса")
+        return nil, errors.Wrap(err, "ошибка формирования запроса")
     }
 
     var animalID int64
     err = tx.QueryRow(ctx, query, args...).Scan(&animalID)
     if err != nil {
-        return 0, errors.Wrap(err, "ошибка получения животного заявки")
+        return nil, errors.Wrap(err, "ошибка получения животного заявки")
     }
 
     // статус животного меняется на adopted
     animalQuery := squirrel.Update(animalsTableName).Set(AnimalStatusColumnName, models.AnimalStatusAdopted).
-	Where(squirrel.Eq{AnimalIDColumnName: animalID, AnimalStatusColumnName: models.AnimalStatusAvailable}).PlaceholderFormat(squirrel.Dollar)
+	Where(squirrel.Eq{AnimalIDColumnName: animalID,
+		 AnimalStatusColumnName: models.AnimalStatusAvailable}).Suffix("RETURNING " + AnimalNameColumnName).PlaceholderFormat(squirrel.Dollar)
 
     query, args, err = animalQuery.ToSql()
     if err != nil {
-        return 0, errors.Wrap(err, "ошибка формирования запроса")
+        return nil, errors.Wrap(err, "ошибка формирования запроса")
     }
 
-    result, err := tx.Exec(ctx, query, args...)
-    if err != nil {
-        return 0, errors.Wrap(err, "ошибка изменения статуса животного")
-    }
-	if result.RowsAffected() == 0 {
-		return 0, errors.New("животное недоступно")
+    var animalName string
+	err = tx.QueryRow(ctx, query, args...).Scan(&animalName)
+
+	if err != nil {
+		return nil, errors.Wrap(err, "ошибка изменения статуса животного")
 	}
 
     approveQuery := squirrel.Update(requestsTableName).Set(RequestStatusColumnName, models.RequestStatusApproved).
-        Where(squirrel.Eq{RequestIDColumnName: requestID, RequestStatusColumnName: models.RequestStatusPending}).PlaceholderFormat(squirrel.Dollar)
+        Where(squirrel.Eq{RequestIDColumnName: requestID, RequestStatusColumnName: models.RequestStatusPending}).
+		Suffix("RETURNING " + RequestUserIDColumnName).PlaceholderFormat(squirrel.Dollar)
 
     query, args, err = approveQuery.ToSql()
     if err != nil {
-        return 0, errors.Wrap(err, "ошибка формирования запроса")
+        return nil, errors.Wrap(err, "ошибка формирования запроса")
     }
 
-    result, err = tx.Exec(ctx, query, args...)
-    if err != nil {
-        return 0, errors.Wrap(err, "ошибка одобрения заявки")
-    }
-    if result.RowsAffected() == 0 {
-        return 0, errors.New("заявка уже рассмотрена")
-    }
+	var approvedUserID int64
+    err = tx.QueryRow(ctx, query, args...).Scan(&approvedUserID)
+	if err != nil {
+		return nil, errors.Wrap(err, "ошибка одобрения заявки")
+	}
 
     // отклонение остальных заявок на пристроенное животное
     rejectQuery := squirrel.Update(requestsTableName).Set(RequestStatusColumnName, models.RequestStatusRejected).
         Where(squirrel.Eq{RequestAnimalIDColumnName: animalID, RequestStatusColumnName: models.RequestStatusPending}).
-        Where(squirrel.NotEq{RequestIDColumnName: requestID}).PlaceholderFormat(squirrel.Dollar)
+        Where(squirrel.NotEq{RequestIDColumnName: requestID}).Suffix("RETURNING " + RequestUserIDColumnName).PlaceholderFormat(squirrel.Dollar)
 
     query, args, err = rejectQuery.ToSql()
     if err != nil {
-        return 0, errors.Wrap(err, "ошибка формирования запроса")
+        return nil, errors.Wrap(err, "ошибка формирования запроса")
     }
-    _, err = tx.Exec(ctx, query, args...)
+    rows, err := tx.Query(ctx, query, args...)
     if err != nil {
-        return 0, errors.Wrap(err, "ошибка отклонения остальных заявок")
+        return nil, errors.Wrap(err, "ошибка отклонения остальных заявок")
+    }
+
+	rejectedUserIDs := make([]int64, 0)
+	for rows.Next() {
+        var userID int64
+
+        err = rows.Scan(&userID)
+        if err != nil {
+            return nil, errors.Wrap(err, "ошибка получения пользователя")
+        }
+
+        rejectedUserIDs = append(rejectedUserIDs, userID)
+    }
+
+    if err = rows.Err(); err != nil {
+        return nil, errors.Wrap(err, "ошибка получения отклонённых заявок")
     }
 
     err = tx.Commit(ctx)
     if err != nil {
-        return 0, errors.Wrap(err, "ошибка подтверждения транзакции")
+        return nil, errors.Wrap(err, "ошибка подтверждения транзакции")
     }
-    return animalID, nil
+    return &models.ApproveRequestResult{
+        AnimalID: animalID,
+        AnimalName: animalName,
+        ApprovedUserID: approvedUserID,
+        RejectedUserIDs: rejectedUserIDs}, nil
 }

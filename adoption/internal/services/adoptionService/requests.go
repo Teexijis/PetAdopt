@@ -5,6 +5,7 @@ import (
 	"log"
     "github.com/Teexijis/PetAdopt/adoption/internal/models"
     "github.com/pkg/errors"
+	"github.com/google/uuid"
 )
 
 func (service *AdoptionService) AddAdoptionRequest(ctx context.Context, request *models.AdoptionRequest) (int64, error) {
@@ -22,7 +23,22 @@ func (service *AdoptionService) AddAdoptionRequest(ctx context.Context, request 
     }
 
     requestID, err := service.adoptionStorage.AddAdoptionRequest(ctx, request)
-	return requestID, err
+	if err != nil {
+        return 0, err
+    }
+
+    event := models.AdoptionEvent{
+        EventID: uuid.NewString(),
+        EventType: "application.created",
+        ApplicationID: requestID,
+        AnimalName: animal.Name,
+        UserID: request.UserID}
+
+    err = service.eventProducer.SendEvent(ctx, service.adoptionTopic, event.EventID, event)
+    if err != nil {
+        log.Printf("ошибка отправки события создания заявки %d в kafka %v", requestID, err)
+    }
+	return requestID, nil
 }
 
 
@@ -39,14 +55,38 @@ func (service *AdoptionService) GetAllRequests(ctx context.Context) ([]*models.A
 }
 
 func (service *AdoptionService) ApproveRequest(ctx context.Context, requestID int64) error {
-    animalID, err := service.adoptionStorage.ApproveRequest(ctx, requestID)
+    result, err := service.adoptionStorage.ApproveRequest(ctx, requestID)
     if err != nil {
         return err
     }
 
-    err = service.animalCache.DeleteAnimal(ctx, animalID)
+    err = service.animalCache.DeleteAnimal(ctx, result.AnimalID)
     if err != nil {
-        log.Printf("ошибка удаления животного %d из redis: %v", animalID, err)
+        log.Printf("ошибка удаления животного %d из redis %v", result.AnimalID, err)
+    }
+
+	approvedEvent := models.AdoptionEvent{
+        EventID: uuid.NewString(),
+        EventType: "application.approved",
+        ApplicationID: requestID,
+        AnimalName: result.AnimalName,
+        UserID: result.ApprovedUserID}
+
+	err = service.eventProducer.SendEvent(ctx, service.adoptionTopic, approvedEvent.EventID, approvedEvent)
+	if err != nil {
+		log.Printf("ошибка отправки события одобрения заявки %d в kafka %v", requestID, err)
+	}
+
+	animalEvent := models.AnimalEvent{
+        EventID: uuid.NewString(),
+        EventType: "animal.adopted",
+        AnimalID: result.AnimalID,
+        AnimalName: result.AnimalName,
+        UserIDs: result.RejectedUserIDs}
+
+	err = service.eventProducer.SendEvent(ctx, service.animalTopic, animalEvent.EventID, animalEvent)
+    if err != nil {
+        log.Printf("ошибка отправки события пристройства животного %d в kafka %v", result.AnimalID, err)
     }
 
     return nil
@@ -62,10 +102,27 @@ func (service *AdoptionService) RejectRequest(ctx context.Context, requestID int
         return errors.New("заявка уже рассмотрена")
     }
 
+	animal, err := service.adoptionStorage.GetAnimalByID(ctx, request.AnimalID)
+    if err != nil {
+        return err
+    }
+
     err = service.adoptionStorage.UpdateRequestStatus(ctx, requestID, models.RequestStatusRejected)
 	if err != nil {
 		return err
 	}
+
+	event := models.AdoptionEvent{
+        EventID: uuid.NewString(),
+        EventType: "application.rejected",
+        ApplicationID: requestID,
+        AnimalName: animal.Name,
+        UserID: request.UserID}
+
+    err = service.eventProducer.SendEvent(ctx, service.adoptionTopic, event.EventID, event)
+    if err != nil {
+        log.Printf("ошибка отправки события отклонения заявки %d в kafka %v", requestID, err)
+    }
 	return nil
 }
 

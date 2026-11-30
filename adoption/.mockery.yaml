@@ -10,3 +10,4 @@ packages:
             AdoptionStorage:
             AccountClient:
             AnimalCache:
+            EventProducer:
