@@ -39,6 +39,26 @@ services:
     networks:
       - petadopt-net
 
+  notification-db:
+    image: postgres:17
+    container_name: petadopt-notification-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${NOTIFICATION_DB_USER}
+      POSTGRES_PASSWORD: ${NOTIFICATION_DB_PASSWORD}
+      POSTGRES_DB: notifications
+    ports:
+      - "5435:5432"
+    volumes:
+      - notification_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${NOTIFICATION_DB_USER} -d notifications"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+    networks:
+      - petadopt-net
+
   redis:
     image: redis:7-alpine
     container_name: redis
@@ -97,6 +117,7 @@ volumes:
   account_data:
   adoption_data:
   kafka_data:
+  notification_data:
 
 networks:
   petadopt-net:

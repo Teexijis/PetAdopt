@@ -26,6 +26,19 @@
                 "configPath": "${workspaceFolder}/adoption/config.yaml",
                 "swaggerPath": "${workspaceFolder}/adoption/internal/pb/swagger/adoption_api/adoption.swagger.json"
             }
+        },
+        {
+            "name": "Notification Service",
+            "type": "go",
+            "request": "launch",
+            "mode": "debug",
+            "program": "${workspaceFolder}/notification/cmd/app/main.go",
+            "cwd": "${workspaceFolder}/notification",
+            "envFile": "${workspaceFolder}/.env",
+            "env": {
+                "configPath": "${workspaceFolder}/notification/config.yaml",
+                "swaggerPath": "${workspaceFolder}/notification/internal/pb/swagger/notification_api/notification.swagger.json"
+            }
         }
     ]
 }

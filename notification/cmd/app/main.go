@@ -1,7 +1,18 @@
 package main
 
-import "fmt"
+import (
+    "fmt"
+    "os"
+    "github.com/Teexijis/PetAdopt/notification/config"
+    "github.com/Teexijis/PetAdopt/notification/internal/bootstrap"
+)
 
 func main() {
-    fmt.Println("Уведомления проверка")
+    cfg, err := config.LoadConfig(os.Getenv("configPath"))
+    if err != nil {
+        panic(fmt.Sprintf("ошибка парсинга конфига: %v", err))
+    }
+
+    notificationStorage := bootstrap.InitPGStorage(cfg)
+    defer notificationStorage.Close()
 }

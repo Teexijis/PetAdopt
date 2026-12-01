@@ -1,0 +1,11 @@
+database:
+  host: "localhost"
+  port: 5435
+  name: "notifications"
+  ssl_mode: "disable"
+
+kafka:
+  host: "localhost"
+  port: 9092
+  adoption_topic_name: "adoption.events"
+  animal_topic_name: "animal.events"
