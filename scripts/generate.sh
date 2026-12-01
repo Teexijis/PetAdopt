@@ -73,3 +73,35 @@ protoc -I ./api \
   --go_opt=Maccount_api/account.proto=github.com/Teexijis/PetAdopt/adoption/internal/pb/account_api \
   --go-grpc_opt=Maccount_api/account.proto=github.com/Teexijis/PetAdopt/adoption/internal/pb/account_api \
   ./api/account_api/account.proto
+
+
+# notification сервис
+mkdir -p ./notification/internal/pb/notification_api
+mkdir -p ./notification/internal/pb/swagger
+
+# grpc
+protoc -I ./api \
+  --go_out=./notification/internal/pb --go_opt=paths=source_relative \
+  --go-grpc_out=./notification/internal/pb --go-grpc_opt=paths=source_relative \
+  ./api/notification_api/notification.proto
+
+# grpc-gateway
+protoc -I ./api \
+  --grpc-gateway_out=./notification/internal/pb --grpc-gateway_opt=paths=source_relative \
+  ./api/notification_api/notification.proto
+
+# swagger
+protoc -I ./api \
+  --openapiv2_out=./notification/internal/pb/swagger \
+  ./api/notification_api/notification.proto
+
+
+# grpc-клиент для notification сервиса
+mkdir -p ./notification/internal/pb/account_api
+
+protoc -I ./api \
+  --go_out=./notification/internal/pb --go_opt=paths=source_relative \
+  --go-grpc_out=./notification/internal/pb --go-grpc_opt=paths=source_relative \
+  --go_opt=Maccount_api/account.proto=github.com/Teexijis/PetAdopt/notification/internal/pb/account_api \
+  --go-grpc_opt=Maccount_api/account.proto=github.com/Teexijis/PetAdopt/notification/internal/pb/account_api \
+  ./api/account_api/account.proto
