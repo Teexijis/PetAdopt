@@ -43,3 +43,26 @@ func (storage *PGstorage) getNotificationsByUserIDQuery(userID int64) squirrel.S
 
     return q
 }
+
+func (storage *PGstorage) GetUnreadCount(ctx context.Context, userID int64) (int64, error) {
+    q := storage.getUnreadCountQuery(userID)
+    query, args, err := q.ToSql()
+    if err != nil {
+        return 0, errors.Wrap(err, "ошибка формирования запроса")
+    }
+
+    var count int64
+    err = storage.db.QueryRow(ctx, query, args...).Scan(&count)
+    if err != nil {
+        return 0, errors.Wrap(err, "ошибка получения количества непрочитанных уведомлений")
+    }
+
+    return count, nil
+}
+
+func (storage *PGstorage) getUnreadCountQuery(userID int64) squirrel.Sqlizer {
+    q := squirrel.Select("COUNT(*)").From(recipientsTableName).
+	Where(squirrel.Eq{RecipientUserIDColumnName: userID, RecipientIsReadColumnName: false}).PlaceholderFormat(squirrel.Dollar)
+
+    return q
+}
