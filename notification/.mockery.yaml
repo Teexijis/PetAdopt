@@ -1,0 +1,11 @@
+template: testify
+packages:
+    github.com/Teexijis/PetAdopt/notification/internal/services/notificationService:
+        config:
+            dir: "{{.InterfaceDir}}/mocks"
+            filename: "mocks.go"
+            pkgname: "mocks"
+            structname: "{{.InterfaceName}}"
+        interfaces:
+            NotificationStorage:
+            AccountClient:

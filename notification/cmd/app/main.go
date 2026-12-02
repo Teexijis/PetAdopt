@@ -15,4 +15,10 @@ func main() {
 
     notificationStorage := bootstrap.InitPGStorage(cfg)
     defer notificationStorage.Close()
+	accountClient := bootstrap.InitAccountClient("localhost:50051")
+	notificationService := bootstrap.InitNotificationService(notificationStorage, accountClient)
+	notificationProcessor := bootstrap.InitNotificationProcessor(notificationService)
+    notificationConsumer := bootstrap.InitNotificationConsumer(cfg, notificationProcessor)
+	notificationAPI := bootstrap.InitNotificationServiceAPI(notificationService, cfg)
+	bootstrap.AppRun(*notificationAPI, notificationConsumer)
 }
