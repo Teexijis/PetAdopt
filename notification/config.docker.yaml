@@ -1,0 +1,11 @@
+database:
+  host: "notification-db"
+  port: 5432
+  name: "notifications"
+  ssl_mode: "disable"
+
+kafka:
+  host: "kafka"
+  port: 9094
+  adoption_topic_name: "adoption.events"
+  animal_topic_name: "animal.events"

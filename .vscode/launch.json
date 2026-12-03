@@ -11,7 +11,8 @@
             "envFile": "${workspaceFolder}/.env",
             "env": {
                 "configPath": "${workspaceFolder}/account/config.yaml",
-                "swaggerPath": "${workspaceFolder}/account/internal/pb/swagger/account_api/account.swagger.json"
+                "swaggerPath": "${workspaceFolder}/account/internal/pb/swagger/account_api/account.swagger.json",
+                "AdoptionServiceAddr": "localhost:50052"
             }
         },
         {
@@ -24,7 +25,8 @@
             "envFile": "${workspaceFolder}/.env",
             "env": {
                 "configPath": "${workspaceFolder}/adoption/config.yaml",
-                "swaggerPath": "${workspaceFolder}/adoption/internal/pb/swagger/adoption_api/adoption.swagger.json"
+                "swaggerPath": "${workspaceFolder}/adoption/internal/pb/swagger/adoption_api/adoption.swagger.json",
+                "AccountServiceAddr": "localhost:50051"
             }
         },
         {
@@ -37,7 +39,8 @@
             "envFile": "${workspaceFolder}/.env",
             "env": {
                 "configPath": "${workspaceFolder}/notification/config.yaml",
-                "swaggerPath": "${workspaceFolder}/notification/internal/pb/swagger/notification_api/notification.swagger.json"
+                "swaggerPath": "${workspaceFolder}/notification/internal/pb/swagger/notification_api/notification.swagger.json",
+                "AccountServiceAddr": "localhost:50051"
             }
         }
     ]

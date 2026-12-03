@@ -41,7 +41,6 @@ func runGRPCServer(api server.AdoptionServiceAPI) error {
 }
 
 func runGatewayServer() error {
-	ctx := context.Background()
     ctx, cancel := context.WithCancel(context.Background())
     defer cancel()
 

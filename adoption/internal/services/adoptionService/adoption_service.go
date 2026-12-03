@@ -48,7 +48,7 @@ func NewAdoptionService(adoptionStorage AdoptionStorage, accountClient AccountCl
         adoptionStorage: adoptionStorage,
 		accountClient: accountClient,
 		animalCache: animalCache,
-		eventProducer:   eventProducer,
-        adoptionTopic:   adoptionTopic,
-        animalTopic:     animalTopic}
+		eventProducer: eventProducer,
+        adoptionTopic: adoptionTopic,
+        animalTopic: animalTopic}
 }

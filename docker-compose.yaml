@@ -1,4 +1,81 @@
 services:
+  account:
+    build:
+      context: ./account
+      dockerfile: Dockerfile
+    container_name: petadopt-account
+    restart: unless-stopped
+    environment:
+      ACCOUNT_DB_USER: ${ACCOUNT_DB_USER}
+      ACCOUNT_DB_PASSWORD: ${ACCOUNT_DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_TTL: ${JWT_TTL}
+      configPath: /app/config.docker.yaml
+      swaggerPath: /app/internal/pb/swagger/account_api/account.swagger.json
+      "AdoptionServiceAddr": adoption:50052
+    ports:
+      - "8080:8080"
+      - "50051:50051"
+    depends_on:
+      account-db:
+        condition: service_healthy
+    networks:
+      - petadopt-net
+
+  adoption:
+    build:
+      context: ./adoption
+      dockerfile: Dockerfile
+    container_name: petadopt-adoption
+    restart: unless-stopped
+    environment:
+      ADOPTION_DB_USER: ${ADOPTION_DB_USER}
+      ADOPTION_DB_PASSWORD: ${ADOPTION_DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      configPath: /app/config.docker.yaml
+      swaggerPath: /app/internal/pb/swagger/adoption_api/adoption.swagger.json
+      AccountServiceAddr: account:50051
+    ports:
+      - "8081:8081"
+      - "50052:50052"
+    depends_on:
+      adoption-db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      kafka:
+        condition: service_started
+      account:
+        condition: service_started
+    networks:
+      - petadopt-net    
+
+  notification:
+    build:
+      context: ./notification
+      dockerfile: Dockerfile
+    container_name: petadopt-notification
+    restart: unless-stopped
+    environment:
+      NOTIFICATION_DB_USER: ${NOTIFICATION_DB_USER}
+      NOTIFICATION_DB_PASSWORD: ${NOTIFICATION_DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      configPath: /app/config.docker.yaml
+      swaggerPath: /app/internal/pb/swagger/notification_api/notification.swagger.json
+      AccountServiceAddr: account:50051
+    ports:
+      - "8082:8082"
+      - "50053:50053"
+    depends_on:
+      notification-db:
+        condition: service_healthy
+      kafka:
+        condition: service_started
+      account:
+        condition: service_started
+    networks:
+      - petadopt-net
+
   account-db:
     image: postgres:17
     container_name: petadopt-account-db
@@ -110,6 +187,24 @@ services:
       - KAFKA_CLUSTERS_0_BOOTSTRAP_SERVERS=kafka:9094
       - KAFKA_CLUSTERS_0_NAME=petadopt
       - KAFKA_UI_AUTH_ENABLED=false
+    networks:
+      - petadopt-net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: petadopt-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      account:
+        condition: service_started
+      adoption:
+        condition: service_started
+      notification:
+        condition: service_started
     networks:
       - petadopt-net
 

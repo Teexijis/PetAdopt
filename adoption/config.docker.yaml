@@ -1,0 +1,16 @@
+database:
+  host: "adoption-db"
+  port: 5432
+  name: "adoptions"
+  ssl_mode: "disable"
+
+redis:
+  host: "redis"
+  port: 6379
+  ttl: 15m
+
+kafka:
+  host: "kafka"
+  port: 9094
+  adoption_topic_name: "adoption.events"
+  animal_topic_name: "animal.events"
